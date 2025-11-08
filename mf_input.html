@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Enter Mutual Fund Investments</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Enter Mutual Fund Investments 📊</h1>
+        <nav>
+            <a href="index.html">Stock Prices</a>
+            <a href="stock_input.html">Enter Stocks</a>
+            <a href="calculator_input.html">Future Value Calculator</a>
+            <a href="dashboard.html">View Dashboard</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="input-form-group">
+            <form id="mf-category-form"> 
+                
+                <h3>Total Mutual Fund Investment (Required for main chart)</h3>
+                <label for="mf-invest">Total Mutual Fund Investment (₹):</label>
+                <input type="number" id="mf-invest" value="250000" min="0"><br>
+
+                <hr>
+
+                <h3>MF Category Breakdown (Rupees)</h3>
+                <label for="largecap">Large Cap Fund (₹):</label>
+                <input type="number" id="largecap" value="100000" min="0"><br>
+
+                <label for="midcap">Mid Cap Fund (₹):</label>
+                <input type="number" id="midcap" value="80000" min="0"><br>
+
+                <label for="smallcap">Small Cap Fund (₹):</label>
+                <input type="number" id="smallcap" value="70000" min="0"><br>
+                
+                <button type="button" onclick="saveConsolidatedMFData()">Save & View Dashboard</button>
+            </form>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

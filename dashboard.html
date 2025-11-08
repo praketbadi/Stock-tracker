@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Investment Dashboard</title>
+    <!-- Chart.js is required only on the dashboard page -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Portfolio Dashboard ✨</h1>
+        <nav>
+            <a href="index.html">Stock Prices</a>
+            <a href="stock_input.html">Enter Stocks</a>
+            <a href="calculator_input.html">Future Value Calculator</a>
+            <a href="mf_input.html">Enter Mutual Funds</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        
+        <!-- NEW: ALLOCATION INSIGHTS SECTION -->
+        <div id="portfolio-insights" class="card">
+            <h2>Allocation Insights 💡</h2>
+            <!-- Analysis will be injected here -->
+            <p id="main-asset-advice" class="insight-text"></p>
+            <p id="mf-cap-advice" class="insight-text"></p>
+        </div>
+        
+        <div id="future-value-result" class="card">
+            <h2>Future Value Estimate</h2>
+            <p>Based on your input:</p>
+            <h3><span id="fv-output">...</span></h3>
+        </div>
+
+        <div class="chart-container-row">
+            <div class="chart-panel card">
+                <h2>Portfolio Split (Stocks vs. MF)</h2>
+                <canvas id="main-portfolio-chart"></canvas>
+            </div>
+            
+            <div class="chart-panel card">
+                <h2>Mutual Fund Category Split</h2>
+                <canvas id="mf-category-chart"></canvas>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

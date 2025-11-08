@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stock Price Viewer</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <header>
+        <h1>Global Stock Prices 📈</h1>
+        <nav>
+            <a href="stock_input.html">Enter Stock Investments</a>
+            <a href="mf_input.html">Enter Mutual Funds</a>
+            <a href="dashboard.html">View Dashboard</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        
+        <section id="stock-search">
+            <h2>Search Any Stock by Name or Ticker (Global Lookup)</h2>
+            <input type="text" id="name-input" 
+                   placeholder="Type company name (e.g., Apple, Microsoft)" 
+                   oninput="searchStockName()" 
+                   autocomplete="off">
+            <div id="search-results" class="search-results-dropdown">
+                </div>
+            <p class="note">Search results appear instantly below. Click a result to fetch its current price and add it to the table.</p>
+        </section>
+        
+        <hr>
+
+        <section id="stock-prices">
+            <h2>Tracked Stock List</h2>
+            <table>
+                <thead>
+                    <tr><th>Company</th><th>Ticker</th><th>Price</th><th>Change (%)</th></tr>
+                </thead>
+                <tbody id="stock-table-body">
+                    <tr><td colspan="4">Use the search bar above to look up stock prices.</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="script.js"></script> 
+</body>
+</html>

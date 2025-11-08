@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Enter Stock Investments</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Enter Stock Investments 💰</h1>
+       <nav>
+    <a href="index.html">Stock Prices</a>
+    <a href="calculator_input.html">Future Value Calculator</a>
+    <a href="mf_input.html">Enter Mutual Funds</a>
+    <a href="dashboard.html">View Dashboard</a>
+</nav>
+    </header>
+
+    <main class="container">
+        <div class="input-form-group">
+            <form id="stock-form">
+                
+                <h3>Total Investment Summary</h3>
+                <label for="stock-invest">Total Stock Investment (₹):</label>
+                <input type="number" id="stock-invest" value="150000" min="0"><br>
+                
+                <hr>
+
+                <h3>Individual Stock Holdings (Optional)</h3>
+                
+                <div id="individual-stocks-container">
+                    </div>
+                
+                <button type="button" onclick="addStockField()">+ Add Another Stock</button>
+                <hr>
+                
+                <button type="button" onclick="saveStockData()">Save & Continue</button>
+            </form>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
