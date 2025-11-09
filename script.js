@@ -1,10 +1,4 @@
 const TWELVE_DATA_API_KEY = '45e3678586f549bda73a5026e925eb56'; 
-const INDIAN_TICKERS = [
-    { symbol: 'RELIANCE', exchange: 'BSE' }, { symbol: 'TCS', exchange: 'BSE' }, 
-    { symbol: 'HDFCBANK', exchange: 'NSE' }, { symbol: 'INFY', exchange: 'NSE' },
-    { symbol: 'ICICIBANK', exchange: 'NSE' }, { symbol: 'SBIN', exchange: 'NSE' },
-    { symbol: 'HINDUNILVR', exchange: 'NSE' }
-]; 
 const QUOTE_BASE_URL = 'https://api.twelvedata.com/quote'; 
 const SEARCH_BASE_URL = 'https://api.twelvedata.com/symbol_search';
 
@@ -37,8 +31,7 @@ function appendStockToTable(tbody, stock) {
     }
 }
 
-// --- DYNAMIC STOCK INPUT (Add/Load Fields) ---
-
+//accepts stock name and amouont invested 
 function addStockField(name = '', amount = '') {
     const container = document.getElementById('individual-stocks-container');
     if (!container) return;
@@ -75,8 +68,7 @@ function loadStockInputs() {
 }
 
 
-// --- API SEARCH IMPLEMENTATION (Twelve Data) ---
-// (searchStockName and selectStock functions are left as they were fully debugged in the last step)
+//searches from the API based on user input
 async function searchStockName() {
     const inputElement = document.getElementById('name-input');
     const resultsDiv = document.getElementById('search-results');
@@ -186,9 +178,8 @@ async function selectStock(fullTicker, name) {
         tbody.innerHTML = `<tr class="error-row"><td colspan="4" style="color: var(--color-danger);">Fatal Error. Check console (F12).</td></tr>`;
     }
 }
-// --- DATA SAVING (Consolidated MF Logic) ---
 
-function saveStockData() {
+function saveStockData() {//to save stocks data entered by the user
     const stockInputs = [];
     const container = document.getElementById('individual-stocks-container');
     const holdingDivs = container.querySelectorAll('.stock-holding');
@@ -243,18 +234,13 @@ function loadData() {
 
     return { ...stock, ...mf, ...calculator }; 
 }
-
-
-// --- PORTFOLIO ANALYSIS LOGIC (Must be defined globally) ---
-
+//to give suggestions based on the portfolio data entered by the user
 function analyzePortfolio(data) {
     const { stockInvest, mfInvest, largeCap, midCap, smallCap } = data;
-    
-    // FIX: Use safe checks for totals to prevent division by zero/NaN errors
     const totalInvestment = (stockInvest || 0) + (mfInvest || 0);
     const totalMF = (largeCap || 0) + (midCap || 0) + (smallCap || 0);
     
-    // --- 1. Main Asset Allocation (Stocks vs. MF) ---
+    //Main Asset Allocation (Stocks vs. MF)
     let mainAdvice = "";
     if (totalInvestment > 0) {
         const stockPercent = (stockInvest / totalInvestment) * 100;
@@ -271,7 +257,7 @@ function analyzePortfolio(data) {
         mainAdvice = "Enter your investments to get started with portfolio insights.";
     }
 
-    // --- 2. MF Cap Size Allocation (Large/Mid/Small Cap) ---
+    //mutual fund allocation(small,mid and large cap)
     let mfCapAdvice = "";
     if (totalMF > 0) {
         const largeCapPercent = (largeCap / totalMF) * 100;
@@ -295,22 +281,16 @@ function analyzePortfolio(data) {
     
     return { mainAdvice, mfCapAdvice };
 }
-// --- END PORTFOLIO ANALYSIS LOGIC ---
-
 
 function renderDashboard() {
     const data = loadData();
     const { stockInvest, mfInvest, pv, rate, years, largeCap, midCap, smallCap } = data;
-
-    // --- CRITICAL FIX 1: Run Portfolio Analysis and check elements exist ---
     const insights = analyzePortfolio(data);
     const mainAssetAdviceElement = document.getElementById('main-asset-advice');
     const mfCapAdviceElement = document.getElementById('mf-cap-advice');
 
     if (mainAssetAdviceElement) mainAssetAdviceElement.textContent = insights.mainAdvice;
     if (mfCapAdviceElement) mfCapAdviceElement.textContent = insights.mfCapAdvice;
-    // --- END CRITICAL FIX 1 ---
-
 
     const fv = calculateFutureValue(pv || 0, rate || 0, years || 0);
     const fvOutput = document.getElementById('fv-output');
