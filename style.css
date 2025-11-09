@@ -1,27 +1,27 @@
-/* ------------------------------------------- */
-/* BASE & TYPOGRAPHY */
-/* ------------------------------------------- */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
 
 :root {
-    --color-primary: #f59e0b; /* Orange/Yellow Accent */
-    --color-secondary: #fcd34d; /* Light Yellow */
-    --color-background: #000000; /* Pure Black for contrast */
-    --color-card: rgba(31, 41, 55, 0.9); /* Semi-transparent dark card */
-    --color-text-light: #f1f5f9; /* Light Gray for readability */
-    --color-text-accent: #fcd34d; /* Yellow text for emphasis */
-    --color-success: #10b981; /* Green */
-    --color-danger: #ef4444; /* Red */
+    --color-primary: #f59e0b;
+    --color-secondary: #fcd34d; 
+    --color-background: #000000;
+    --color-card: rgba(31, 41, 55, 0.9); 
+    --color-text-light: #f1f5f9; 
+    --color-text-accent: #fcd34d; 
+    --color-success: #10b981; 
+    --color-danger: #ef4444; 
     --font-family: 'Inter', sans-serif;
+}
+
+#webname{
+    font-style: italic;
+    text-decoration: underline;
 }
 
 body {
     font-family: var(--font-family);
     margin: 0;
     padding: 0;
-    min-height: 100vh; /* Ensure body fills the viewport height */
-    
-    /* --- FULL GRADIENT BACKGROUND APPLIED --- */
+    min-height: 100vh; 
     background: linear-gradient(135deg, #1c1c1c 0%, #3d2f0a 60%, #1c1c1c 100%); 
     
     color: var(--color-text-light);
@@ -45,7 +45,7 @@ h2, h3 {
 }
 
 h2 {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Lighter divider */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     padding-bottom: 10px;
     margin-top: 30px;
 }
@@ -57,13 +57,10 @@ hr {
     margin: 20px 0;
 }
 
-/* ------------------------------------------- */
-/* HEADER & NAVIGATION */
-/* ------------------------------------------- */
 header {
     text-align: center;
     padding: 20px 0;
-    background-color: var(--color-card); /* Softly transparent dark background */
+    background-color: var(--color-card); 
     border-bottom: 3px solid var(--color-primary);
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
 }
@@ -84,15 +81,12 @@ header nav a {
 }
 
 header nav a:hover {
-    background-color: rgba(255, 158, 0, 0.2); /* Soft hover effect */
+    background-color: rgba(255, 158, 0, 0.2); 
     color: white;
 }
 
-/* ------------------------------------------- */
-/* CARDS & PANELS */
-/* ------------------------------------------- */
 .card {
-    background-color: var(--color-card); /* Semi-transparent background */
+    background-color: var(--color-card); 
     padding: 25px;
     border-radius: 12px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
@@ -104,9 +98,6 @@ header nav a:hover {
     margin: 30px auto;
 }
 
-/* ------------------------------------------- */
-/* FORMS & INPUTS */
-/* ------------------------------------------- */
 label {
     display: block;
     margin-top: 15px;
@@ -123,7 +114,7 @@ input[type="text"] {
     margin-bottom: 15px;
     border: 1px solid var(--color-primary);
     border-radius: 8px;
-    background-color: rgba(0, 0, 0, 0.3); /* Transparent input field */
+    background-color: rgba(0, 0, 0, 0.3);
     color: var(--color-text-light);
     font-size: 1rem;
     transition: border-color 0.2s;
@@ -154,7 +145,7 @@ button:hover {
     transform: translateY(-1px);
 }
 
-/* Remove button for dynamic fields */
+
 .stock-holding button {
     background: var(--color-danger);
     padding: 5px 10px;
@@ -167,9 +158,6 @@ button:hover {
     transform: none;
 }
 
-/* ------------------------------------------- */
-/* STOCK SEARCH & TABLE */
-/* ------------------------------------------- */
 #stock-search {
     position: relative;
     margin-bottom: 30px;
@@ -202,7 +190,7 @@ button:hover {
     background-color: #2c3a4d;
 }
 
-/* Stock Table Styles */
+
 #stock-prices table {
     width: 100%;
     border-collapse: collapse;
@@ -228,7 +216,7 @@ button:hover {
     background-color: var(--color-card);
 }
 
-/* Change coloring */
+
 .positive {
     color: var(--color-success);
     font-weight: 600;
@@ -244,52 +232,40 @@ button:hover {
     margin-top: 5px;
 }
 
-/* ------------------------------------------- */
-/* DASHBOARD & CHART STYLES (Size Fix) */
-/* ------------------------------------------- */
 
-/* --- FUTURE VALUE ESTIMATE STYLES (THE HUMAN TOUCH FIX) --- */
 #future-value-result {
-    /* Base styling inherited from .card, so remove conflicting elements */
     padding: 25px;
     margin-top: 20px;
     border-radius: 12px;
-    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4); /* Deeper shadow for prominence */
-    
-    /* NEW: Unique warm background to signify a calculation/result */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4); 
     background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(245, 158, 11, 0.05));
-    border-left: 5px solid var(--color-primary); /* Use primary color border */
+    border-left: 5px solid var(--color-primary); 
 }
 
 #future-value-result h2 {
-    /* Style the header as a clear label, remove the standard divider */
     font-size: 1.2rem;
     font-weight: 400;
-    color: var(--color-text-accent); /* Accent color for the label */
+    color: var(--color-text-accent);
     border-bottom: none;
     padding-bottom: 0;
     margin-top: 0;
 }
 
 #future-value-result p {
-    /* Descriptive text for context */
     font-size: 0.85rem;
     color: #94a3b8;
     margin-bottom: 5px;
 }
 
 #fv-output {
-    /* Style the actual value as the dominant feature */
-    font-size: 2.5rem; /* Larger font size */
-    color: var(--color-secondary); /* Brightest color for high visibility */
+    font-size: 2.5rem; 
+    color: var(--color-secondary); 
     font-weight: 700;
     display: block; 
     margin-top: 10px;
-    /* Optional: Small inner shadow for the text */
     text-shadow: 0 0 5px rgba(252, 211, 77, 0.2); 
 }
 
-/* Parent container for the two charts */
 .chart-container-row {
     display: flex;
     flex-wrap: wrap; 
@@ -298,7 +274,6 @@ button:hover {
     margin-top: 30px;
 }
 
-/* Individual chart panels, controlling the size */
 .chart-panel {
     max-width: 450px; 
     width: 100%;

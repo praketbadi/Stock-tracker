@@ -1,4 +1,3 @@
-// --- Configuration for Twelve Data (API still used for Stock Search) ---
 const TWELVE_DATA_API_KEY = '45e3678586f549bda73a5026e925eb56'; 
 const INDIAN_TICKERS = [
     { symbol: 'RELIANCE', exchange: 'BSE' }, { symbol: 'TCS', exchange: 'BSE' }, 
@@ -9,9 +8,7 @@ const INDIAN_TICKERS = [
 const QUOTE_BASE_URL = 'https://api.twelvedata.com/quote'; 
 const SEARCH_BASE_URL = 'https://api.twelvedata.com/symbol_search';
 
-
-// --- Helper Functions ---
-
+//only to convert amount into rupees format
 function formatRupees(amount) {
     if (isNaN(amount) || amount === null) return '₹ N/A';
     return amount.toLocaleString('en-IN', { style: 'currency', currency: 'INR' });
@@ -47,7 +44,7 @@ function addStockField(name = '', amount = '') {
     if (!container) return;
     
     const div = document.createElement('div');
-    div.classList.add('stock-holding');
+    div.classList.add('stock-holding');//gives access to all the classes added in the css file
     div.innerHTML = `
         <label>Stock Name:</label>
         <input type="text" class="stock-name" value="${name}" placeholder="e.g., RELIANCE" style="width: 40%; display: inline-block;">
@@ -58,11 +55,11 @@ function addStockField(name = '', amount = '') {
         <button type="button" onclick="this.parentNode.remove()">X</button>
         <br><br>
     `;
-    container.appendChild(div);
+    container.appendChild(div);//which was stored in computer's memory is now shown to the user 
 }
 
 function loadStockInputs() {
-    const data = JSON.parse(localStorage.getItem('stockData')) || {};
+    const data = JSON.parse(localStorage.getItem('stockData')) || {};//local storage is used to store data in the browser
     const container = document.getElementById('individual-stocks-container');
     if (!container) return;
     
@@ -143,10 +140,10 @@ async function selectStock(fullTicker, name) {
     const tbody = document.getElementById('stock-table-body');
     const inputElement = document.getElementById('name-input');
     
-    resultsDiv.innerHTML = ''; 
+    resultsDiv.innerHTML = ''; //Clears the list of search results immediately after the user clicks one.
     if (inputElement) inputElement.value = name; 
 
-    tbody.innerHTML = ''; 
+    tbody.innerHTML = ''; //clears the stock table before showing new results
     const loadingRow = tbody.insertRow(0);
     loadingRow.id = 'loading-search-row';
     loadingRow.innerHTML = `<td colspan="4" style="background-color: #ffe0b2;">Fetching price for ${name}...</td>`;
@@ -189,11 +186,6 @@ async function selectStock(fullTicker, name) {
         tbody.innerHTML = `<tr class="error-row"><td colspan="4" style="color: var(--color-danger);">Fatal Error. Check console (F12).</td></tr>`;
     }
 }
-
-// --- Stock Price Loader (Slower Fixed List - Not called by default) ---
-// (Function logic removed for brevity as it is not the focus of the fix.)
-
-
 // --- DATA SAVING (Consolidated MF Logic) ---
 
 function saveStockData() {
@@ -330,7 +322,7 @@ function renderDashboard() {
             type: 'pie', 
             data: { 
                 labels: ['Stocks', 'Mutual Funds'], 
-                datasets: [{ data: [stockInvest || 0, mfInvest || 0], backgroundColor: ['#007bff', '#28a745'] }] 
+                datasets: [{ data: [stockInvest || 0, mfInvest || 0], backgroundColor: ['#f167e6ff', '#b65dfaff'] }] 
             }, 
             options: { 
                 responsive: true, 
