@@ -23,7 +23,7 @@ function appendStockToTable(tbody, stock) {
     
     const changeCell = row.insertCell();
     if (change !== null) {
-        changeCell.textContent = change.toFixed(2) + '%';
+        changeCell.textContent = Math.abs(change).toFixed(2).toString() + "%";
         changeCell.style.color = change >= 0 ? 'green' : 'red';
     } else {
         changeCell.textContent = 'N/A';
@@ -164,9 +164,8 @@ async function selectStock(fullTicker, name) {
                 symbol: data.symbol,
                 name: data.name, 
                 price: parseFloat(data.close),
-                change: parseFloat(data.change.percent) 
+                change: data.change,
             };
-            
             appendStockToTable(tbody, stock);
         } else {
             tbody.innerHTML = `<tr class="error-row"><td colspan="4" style="color: var(--color-danger);">Error: Price data is empty for ${name}. Check ticker suffix.</td></tr>`;
